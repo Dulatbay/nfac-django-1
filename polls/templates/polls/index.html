@@ -1,14 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+    <style type="text/css">
+        .logo {
+            width: 100px;
+            margin: 8em auto 2em auto;
+        }
+
+        .logo img {
+            width: 100px;
+        }
+
+        .questions {
+            width: 400px;
+            margin: 0 auto;
+        }
+
+        .questions p {
+            text-align: center;
+            font-size: 2em;
+        }
+
+        .question_blocks {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5em;
+        }
+
+        .question_block {
+            padding: 1em;
+            background-color: #ececec;
+            border: 1px solid #dcd9d9;
+            border-radius: 12px;
+        }
+
+        .question_block a {
+            text-decoration: none;
+            color: #000;
+        }
+
+        .create_question_button {
+            text-align: center;
+            background-color: #37dc22;
+            padding: 1em;
+            border-radius: 12px;
+            margin-top: 1em;
+        }
+
+        .create_question_button a {
+            text-decoration: none;
+            color: #f3f3f3;
+            font-size: 1.2em;
+        }
+
+    </style>
+
+</head>
 <body>
-    <p>
-        <img width=100 src="https://uploads-ssl.webflow.com/5ed0f381d2b21c219f260b60/5ee31dc8601c7f4fb62cb4c1_n17r-logo-red.png" alt="">
+{% load static %}
+
+    <p class="logo">
+        <img src="https://uploads-ssl.webflow.com/5ed0f381d2b21c219f260b60/5ee31dc8601c7f4fb62cb4c1_n17r-logo-red.png" alt="">
     </p>
-    <ol>
-    {% for question in questions %}
-        <li>
-            <a href="{% url 'polls:detail' question.id %}">
-                {{ question.question_text }}
-            </a>
-        </li>
-    {% endfor %}
-    </ol>
+
+<div class="questions">
+    <p>Your Questions</p>
+         {% if questions|length != 0 %}
+           <div class="question_blocks">
+                {% for question in questions %}
+                    <div class="question_block">
+                        <a href="{% url 'polls:detail' question.id %}">
+                            {{ question.question_text }}
+                        </a>
+                    </div>
+                {% endfor %}
+           </div>
+    {% endif %}
+<div class="create_question_button">
+    <a href="{% url 'polls:create_question' %}">Create Question</a>
+</div>
+
+</div>
+
+
+
 </body>
+</html>

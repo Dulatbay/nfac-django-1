@@ -1,0 +1,15 @@
+<body>
+    <p>Create your question here</p>
+    <form action="/polls/create_question" method="post">
+        {% csrf_token %}
+
+        <!--question-text-->
+        <label>
+            <input id="question_text" name="question_text" maxlength="200" min="0">
+        </label>
+
+        <button type="submit">
+            Create question
+        </button>
+    </form>
+</body>
