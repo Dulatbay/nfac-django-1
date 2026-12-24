@@ -3,7 +3,7 @@ from django.shortcuts import get_list_or_404, get_object_or_404, render
 from django.template import loader
 from django.urls import reverse
 
-from .models import Choice, Question
+from .models import Choice, Question, create_question_entity
 
 
 def index(request):
@@ -56,6 +56,16 @@ def vote(request, question_id):
 
     # return HttpResponseRedirect("/polls/{{question_id}}")
     return HttpResponseRedirect(reverse("polls:results", args=(question_id,)))
+
+
+def create_question(request):
+
+    if request.method == "POST":
+        question_text = request.POST.get("question_text")
+        create_question_entity(question_text)
+        return HttpResponseRedirect(reverse("polls:index"))
+
+    return render(request, "polls/create_question.html")
 
 
 def results(request, question_id):
