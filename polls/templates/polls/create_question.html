@@ -8,8 +8,30 @@
             <input id="question_text" name="question_text" maxlength="200" min="0">
         </label>
 
+        <p>Choices</p>
+        <div id="choices">
+            <input type="text" name="choice_text" placeholder="Choice 1" maxlength="200">
+            <input type="text" name="choice_text" placeholder="Choice 2" maxlength="200">
+        </div>
+
+        <button type="button" onclick="addChoice()">
+            Add choice
+        </button>
+
         <button type="submit">
             Create question
         </button>
     </form>
+
+    <script>
+        function addChoice() {
+            const choices = document.getElementById("choices");
+            const input = document.createElement("input");
+            input.type = "text";
+            input.name = "choice_text";
+            input.maxLength = 200;
+            input.placeholder = "Choice " + (choices.children.length + 1);
+            choices.appendChild(input);
+        }
+    </script>
 </body>

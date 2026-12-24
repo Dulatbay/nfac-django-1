@@ -3,7 +3,7 @@ from django.shortcuts import get_list_or_404, get_object_or_404, render
 from django.template import loader
 from django.urls import reverse
 
-from .models import Choice, Question, create_question_entity
+from .models import Choice, Question, create_choice_entity, create_question_entity
 
 
 def index(request):
@@ -62,7 +62,13 @@ def create_question(request):
 
     if request.method == "POST":
         question_text = request.POST.get("question_text")
-        create_question_entity(question_text)
+        question = create_question_entity(question_text)
+
+        choice_texts = [text.strip() for text in request.POST.getlist("choice_text")]
+        for choice_text in choice_texts:
+            if choice_text:
+                create_choice_entity(question, choice_text)
+
         return HttpResponseRedirect(reverse("polls:index"))
 
     return render(request, "polls/create_question.html")
