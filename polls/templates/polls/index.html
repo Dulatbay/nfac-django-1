@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,59 +7,9 @@
           content="width=device-width, user-scalable=no, initial-scale=1.0, maximum-scale=1.0, minimum-scale=1.0">
     <meta http-equiv="X-UA-Compatible" content="ie=edge">
     <title>Document</title>
-    <style type="text/css">
-        .logo {
-            width: 100px;
-            margin: 8em auto 2em auto;
-        }
+    {% load static %}
 
-        .logo img {
-            width: 100px;
-        }
-
-        .questions {
-            width: 400px;
-            margin: 0 auto;
-        }
-
-        .questions p {
-            text-align: center;
-            font-size: 2em;
-        }
-
-        .question_blocks {
-            display: flex;
-            flex-direction: column;
-            gap: 0.5em;
-        }
-
-        .question_block {
-            padding: 1em;
-            background-color: #ececec;
-            border: 1px solid #dcd9d9;
-            border-radius: 12px;
-        }
-
-        .question_block a {
-            text-decoration: none;
-            color: #000;
-        }
-
-        .create_question_button {
-            text-align: center;
-            background-color: #37dc22;
-            padding: 1em;
-            border-radius: 12px;
-            margin-top: 1em;
-        }
-
-        .create_question_button a {
-            text-decoration: none;
-            color: #f3f3f3;
-            font-size: 1.2em;
-        }
-
-    </style>
+    <link rel="stylesheet" href="{% static 'index.css' %}">
 
 </head>
 <body>

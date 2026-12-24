@@ -7,8 +7,9 @@ readme = "README.md"
 packages = [{include = "sandbox_django"}]
 
 [tool.poetry.dependencies]
-python = "^3.11"
+python = "3.8"
 django = "^4.2.4"
+detetime = "^5.6"
 
 
 [build-system]
